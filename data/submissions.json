@@ -1,5 +1,25 @@
 [
   {
+    "id": "SUB-MQOQ1HTK-4B18",
+    "queryCode": "57C1DF83AB8E",
+    "type": "new-event",
+    "title": "样例测试提交事件",
+    "summary": "这是一条自动化测试创建的匿名提交，用于确认隔离审核队列和风险标记流程可以正常工作。",
+    "countryCode": "US",
+    "location": "Test City",
+    "occurredAt": "2026-06-01",
+    "sourceName": "测试来源",
+    "sourceUrl": "https://example.com/test-source",
+    "contact": "",
+    "riskFlags": [],
+    "moderationStatus": "accepted",
+    "publicDecision": "eligible-for-publication",
+    "ipHashEphemeral": "d645ba154a869bcc",
+    "createdAt": "2026-06-22T04:34:38.839Z",
+    "updatedAt": "2026-06-22T04:34:38.847Z",
+    "reviewerNote": "Automated test acceptance"
+  },
+  {
     "id": "SUB-MQOOZHRT-2216",
     "queryCode": "ED81D6B80A25",
     "type": "new-event",

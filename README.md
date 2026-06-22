@@ -99,6 +99,10 @@ deploy/     服务器安装与 Nginx 示例
 
 | 文档 | 内容 |
 |------|------|
+| [GITHUB_SETUP.md](docs/GITHUB_SETUP.md) | 推送到 GitHub 的步骤 |
+| [PROMO.md](docs/PROMO.md) | 中英文推广文案 |
+| [RELEASE_v0.1.0.md](docs/RELEASE_v0.1.0.md) | GitHub Release 模板 |
+| [CHANGELOG.md](CHANGELOG.md) | 版本更新记录 |
 | [OVERVIEW.zh-CN.md](docs/OVERVIEW.zh-CN.md) | 中文技术概览（推荐阅读） |
 | [TECH_STACK.md](docs/TECH_STACK.md) | 架构、API、扩展建议 |
 | [DEPLOY.md](docs/DEPLOY.md) | 云服务器部署 |
@@ -170,6 +174,9 @@ docker compose up -d --build
 - NGOs prototyping a **verifiable** public archive
 - Anyone who wants a **Leaflet + Node** starter without React bloat
 
-### License
+### Docs & publishing
 
-[MIT](LICENSE)
+- [Publish to GitHub](docs/GITHUB_SETUP.md) · [Promotion copy](docs/PROMO.md) · [Release notes template](docs/RELEASE_v0.1.0.md)
+- [Tech stack](docs/TECH_STACK.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
+
+### License
