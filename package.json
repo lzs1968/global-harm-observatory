@@ -2,7 +2,7 @@
   "name": "global-harm-observatory",
   "version": "0.1.0",
   "private": false,
-  "description": "Open-source city-level public harm incident map and verifiable archive â€” map, heat layer, moderation API, zero database MVP.",
+  "description": "Open-source city-level public harm incident map and verifiable archive â€?map, heat layer, moderation API, zero database MVP.",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
@@ -27,12 +27,12 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/global-harm-observatory/global-harm-observatory.git"
+    "url": "git+https://github.com/lzs1968/global-harm-observatory.git"
   },
   "bugs": {
-    "url": "https://github.com/global-harm-observatory/global-harm-observatory/issues"
+    "url": "https://github.com/lzs1968/global-harm-observatory/issues"
   },
-  "homepage": "https://github.com/global-harm-observatory/global-harm-observatory#readme",
+  "homepage": "https://github.com/lzs1968/global-harm-observatory#readme",
   "dependencies": {
     "leaflet": "^1.9.4",
     "leaflet.heat": "^0.2.0"
