@@ -1,0 +1,40 @@
+{
+  "name": "global-harm-observatory",
+  "version": "0.1.0",
+  "private": false,
+  "description": "Open-source city-level public harm incident map and verifiable archive — map, heat layer, moderation API, zero database MVP.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/*.test.js",
+    "build:map": "node scripts/build-world-map.js",
+    "postinstall": "node scripts/vendor-leaflet.js"
+  },
+  "keywords": [
+    "public-safety",
+    "incident-map",
+    "osint",
+    "open-source",
+    "leaflet",
+    "heatmap",
+    "moderation",
+    "human-rights",
+    "data-visualization"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/global-harm-observatory/global-harm-observatory.git"
+  },
+  "bugs": {
+    "url": "https://github.com/global-harm-observatory/global-harm-observatory/issues"
+  },
+  "homepage": "https://github.com/global-harm-observatory/global-harm-observatory#readme",
+  "dependencies": {
+    "leaflet": "^1.9.4",
+    "leaflet.heat": "^0.2.0"
+  }
+}

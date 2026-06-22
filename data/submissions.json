@@ -1,0 +1,42 @@
+[
+  {
+    "id": "SUB-MQOOZHRT-2216",
+    "queryCode": "ED81D6B80A25",
+    "type": "new-event",
+    "title": "样例测试提交事件",
+    "summary": "这是一条自动化测试创建的匿名提交，用于确认隔离审核队列和风险标记流程可以正常工作。",
+    "countryCode": "US",
+    "location": "Test City",
+    "occurredAt": "2026-06-01",
+    "sourceName": "测试来源",
+    "sourceUrl": "https://example.com/test-source",
+    "contact": "",
+    "riskFlags": [],
+    "moderationStatus": "accepted",
+    "publicDecision": "eligible-for-publication",
+    "ipHashEphemeral": "d645ba154a869bcc",
+    "createdAt": "2026-06-22T04:05:05.848Z",
+    "updatedAt": "2026-06-22T04:05:05.855Z",
+    "reviewerNote": "Automated test acceptance"
+  },
+  {
+    "id": "SUB-MQOOOZYK-6D9C",
+    "queryCode": "5138EBFEFAA1",
+    "type": "new-event",
+    "title": "样例测试提交事件",
+    "summary": "这是一条自动化测试创建的匿名提交，用于确认隔离审核队列和风险标记流程可以正常工作。",
+    "countryCode": "US",
+    "location": "Test City",
+    "occurredAt": "2026-06-01",
+    "sourceName": "测试来源",
+    "sourceUrl": "https://example.com/test-source",
+    "contact": "",
+    "riskFlags": [],
+    "moderationStatus": "accepted",
+    "publicDecision": "eligible-for-publication",
+    "ipHashEphemeral": "d645ba154a869bcc",
+    "createdAt": "2026-06-22T03:56:56.203Z",
+    "updatedAt": "2026-06-22T03:56:56.213Z",
+    "reviewerNote": "Automated test acceptance"
+  }
+]

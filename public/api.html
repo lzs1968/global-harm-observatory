@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#050608">
+    <meta name="description" content="Public read-only API for the Global Harm Observatory, plus institutional API access.">
+    <title>API · Global Harm Observatory</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <div class="ambient-bg" aria-hidden="true">
+      <span class="ambient-orb ambient-orb--1"></span>
+      <span class="ambient-orb ambient-orb--2"></span>
+      <span class="ambient-orb ambient-orb--3"></span>
+      <span class="ambient-orb ambient-orb--4"></span>
+    </div>
+    <div class="site-page site-page--wide">
+      <header class="site-header">
+        <a class="site-back" href="/">← Back to map</a>
+        <p class="eyebrow">Developers</p>
+        <h1>API reference</h1>
+        <p class="site-lead">A read-only JSON API powers the public site. Responses exclude internal notes and private location detail. For higher limits, bulk export, and commercial use, see <a class="text-button" href="/pricing">institutional plans</a>.</p>
+      </header>
+
+      <section class="site-section">
+        <h2>Public endpoints</h2>
+
+        <article class="api-endpoint">
+          <div class="api-line"><span class="api-method">GET</span><code class="api-path">/api/events</code></div>
+          <p>List public events. Supports query params: <code>q</code>, <code>type</code>, <code>status</code>, <code>country</code>, <code>from</code>, <code>to</code>.</p>
+          <pre class="code-block">GET /api/events?country=DE&amp;status=verified</pre>
+        </article>
+
+        <article class="api-endpoint">
+          <div class="api-line"><span class="api-method">GET</span><code class="api-path">/api/events/:id</code></div>
+          <p>Fetch a single event archive by id.</p>
+          <pre class="code-block">GET /api/events/EVT-20260601-BER</pre>
+        </article>
+
+        <article class="api-endpoint">
+          <div class="api-line"><span class="api-method">GET</span><code class="api-path">/api/countries</code></div>
+          <p>List countries with current event counts (respects the same filters as <code>/api/events</code>).</p>
+          <pre class="code-block">GET /api/countries</pre>
+        </article>
+
+        <article class="api-endpoint">
+          <div class="api-line"><span class="api-method">GET</span><code class="api-path">/api/analytics</code></div>
+          <p>Aggregated totals, per-city heat points, top events, and breakdowns by type and status.</p>
+          <pre class="code-block">GET /api/analytics?country=BR</pre>
+        </article>
+
+        <article class="api-endpoint">
+          <div class="api-line"><span class="api-method">GET</span><code class="api-path">/health</code></div>
+          <p>Service health check.</p>
+          <pre class="code-block">{ "ok": true, "service": "global-harm-observatory" }</pre>
+        </article>
+      </section>
+
+      <section class="site-section">
+        <h2>Example response</h2>
+        <pre class="code-block">[
+  {
+    "id": "EVT-20260601-BER",
+    "title": "Crowd-crush injuries at a Berlin transit hub",
+    "type": "public-space-violence",
+    "status": "verified",
+    "occurredAt": "2026-06-01",
+    "countryCode": "DE",
+    "city": "Berlin",
+    "lat": 52.52,
+    "lon": 13.405,
+    "humanImpactIndex": 38,
+    "confidenceScore": 0.86,
+    "sources": [ { "name": "...", "tier": "A", "type": "media" } ]
+  }
+]</pre>
+      </section>
+
+      <section class="site-section">
+        <h2>Terms of use</h2>
+        <ul class="site-list">
+          <li>Attribute the Global Harm Observatory when reusing data.</li>
+          <li>Do not re-identify individuals or combine data to expose protected people.</li>
+          <li>The public API is rate-limited and may change; institutional access offers stability and support.</li>
+          <li>Personal data and raw anonymous submissions are never exposed through the API.</li>
+        </ul>
+      </section>
+
+      <footer class="site-footer">
+        <nav class="sidebar-meta">
+          <a href="/">Map</a>
+          <a href="/about">About</a>
+          <a href="/api">API</a>
+          <a href="/pricing">Pricing</a>
+        </nav>
+        <p class="muted">Global Harm Observatory · Demonstration environment.</p>
+      </footer>
+    </div>
+  </body>
+</html>

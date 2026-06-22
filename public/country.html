@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#050608">
+    <title>Country archive · Global Harm Observatory</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <div class="ambient-bg" aria-hidden="true">
+      <span class="ambient-orb ambient-orb--1"></span>
+      <span class="ambient-orb ambient-orb--2"></span>
+      <span class="ambient-orb ambient-orb--3"></span>
+      <span class="ambient-orb ambient-orb--4"></span>
+    </div>
+    <div class="site-page site-page--wide">
+      <header class="site-header">
+        <a class="site-back" href="/">← Back to map</a>
+        <p class="eyebrow">Country archive</p>
+        <h1 id="countryTitle">Loading…</h1>
+        <p class="site-lead muted" id="countryLead"></p>
+      </header>
+
+      <div class="country-statbar" id="countryStats" aria-label="Country summary"></div>
+
+      <section class="site-section">
+        <h2>Incident distribution</h2>
+        <div id="countryMap" class="country-map"><div id="countryMapHost" class="leaflet-map-host"></div></div>
+        <p class="coverage-note" id="coverageNote"></p>
+      </section>
+
+      <section class="site-section">
+        <h2>Trends</h2>
+        <div class="trend-grid" id="trendGrid"></div>
+      </section>
+
+      <section class="site-section">
+        <h2>Records</h2>
+        <div id="countryRecords" class="event-list event-list--page" role="list"></div>
+      </section>
+
+      <footer class="site-footer">
+        <p class="muted">Absolute counts reflect reporting coverage, not only real-world frequency. This page is not a country ranking.</p>
+      </footer>
+    </div>
+    <script src="/vendor/leaflet/leaflet.js"></script>
+    <script src="/shared.js"></script>
+    <script src="/country-page.js"></script>
+  </body>
+</html>

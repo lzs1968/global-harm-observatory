@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#050608">
+    <meta name="description" content="Global Harm Observatory — a restrained, verifiable archive of publicly reported harm incidents on a city-level map.">
+    <title>Global Harm Observatory · 全球公共伤害观察站</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <script>
+      if (location.protocol === "file:") {
+        document.write(
+          '<div style="margin:24px;padding:20px;border:1px solid #fca5a5;border-radius:12px;background:#1a1010;color:#fecaca;font-family:system-ui,sans-serif;max-width:640px">' +
+          "<strong>无法直接打开 HTML 文件</strong><br><br>" +
+          "请先在项目目录运行 <code style='background:#000;padding:2px 6px;border-radius:4px'>start.bat</code> " +
+          "或 <code style='background:#000;padding:2px 6px;border-radius:4px'>npm start</code>，" +
+          "然后在浏览器访问 <a href='http://127.0.0.1:4173' style='color:#6ee7c8'>http://127.0.0.1:4173</a>。" +
+          "</div>"
+        );
+        throw new Error("file-protocol");
+      }
+    </script>
+    <div class="ambient-bg" aria-hidden="true">
+      <span class="ambient-orb ambient-orb--1"></span>
+      <span class="ambient-orb ambient-orb--2"></span>
+      <span class="ambient-orb ambient-orb--3"></span>
+      <span class="ambient-orb ambient-orb--4"></span>
+    </div>
+
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Filters">
+        <header class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <div>
+            <strong>Global Harm Observatory</strong>
+            <span class="brand-meta">全球公共伤害观察站</span>
+          </div>
+        </header>
+
+        <section class="filters" aria-label="Filter controls">
+          <label>
+            <span>Search incidents</span>
+            <span class="search-field">
+              <input id="searchInput" type="search" placeholder="City, country, or keyword" autocomplete="off">
+            </span>
+          </label>
+          <div class="filter-row">
+            <label>
+              <span>From</span>
+              <input id="dateFrom" type="date">
+            </label>
+            <label>
+              <span>To</span>
+              <input id="dateTo" type="date">
+            </label>
+          </div>
+          <label>
+            <span>Event type</span>
+            <select id="typeFilter">
+              <option value="">All event types</option>
+              <option value="public-space-violence">Public-space violence</option>
+              <option value="civilian-harm">Civilian harm</option>
+              <option value="institutional-harm">Institutional harm</option>
+              <option value="collective-violence">Collective violence</option>
+            </select>
+          </label>
+          <label>
+            <span>Verification status</span>
+            <select id="statusFilter">
+              <option value="">All statuses</option>
+              <option value="verified">Verified</option>
+              <option value="disputed">Sources conflict</option>
+              <option value="pending-public">Pending evidence</option>
+            </select>
+          </label>
+          <label>
+            <span>Country or region</span>
+            <select id="countryFilter">
+              <option value="">Worldwide</option>
+            </select>
+          </label>
+          <a id="countryArchiveLink" class="sidebar-link" href="#" hidden>View country archive →</a>
+          <button id="resetFilters" class="ghost-button" type="button">Reset filters</button>
+        </section>
+
+        <footer class="sidebar-footer">
+          <nav class="sidebar-meta">
+            <a href="/about">About</a>
+            <a href="/api">API</a>
+            <a href="/pricing">Pricing</a>
+          </nav>
+          <p class="sidebar-note">Read-only archival interface. Sample data shown for demonstration.</p>
+        </footer>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div class="topbar-intro">
+            <p class="eyebrow">City-level public records</p>
+            <h1>Incident Map &amp; Archive</h1>
+          </div>
+          <div class="topbar-actions">
+            <span class="record-count">
+              <strong id="eventCountLabel">—</strong>
+              <span>Records</span>
+            </span>
+            <button id="refreshButton" class="icon-button" type="button" title="Refresh data" aria-label="Refresh">↻</button>
+          </div>
+        </header>
+
+        <p class="trust-strip">
+          <span class="dot" aria-hidden="true"></span>
+          <span>Public records only</span>
+          <span class="trust-sep" aria-hidden="true">·</span>
+          <span>City-level coordinates</span>
+          <span class="trust-sep" aria-hidden="true">·</span>
+          <span id="mapStatusText">Loading</span>
+        </p>
+
+        <div class="map-layout">
+          <section class="map-card" aria-label="World map">
+            <div class="map-toolbar">
+              <div class="map-toolbar-left">
+                <label class="layer-toggle">
+                  <input id="heatLayerToggle" type="checkbox" checked>
+                  <span class="layer-toggle-ui" aria-hidden="true"></span>
+                  <span>Heat layer</span>
+                </label>
+                <div class="map-marker-legend" aria-label="Marker legend">
+                  <span><span class="legend-dot solid" aria-hidden="true"></span>Verified</span>
+                  <span><span class="legend-dot hollow" aria-hidden="true"></span>Pending</span>
+                </div>
+              </div>
+              <div class="heat-legend" id="heatLegend" aria-label="Heat intensity">
+                <span>Low</span>
+                <div class="heat-gradient-bar" aria-hidden="true"></div>
+                <span>High</span>
+              </div>
+            </div>
+            <div id="worldMap" class="world-map">
+              <div id="leafletMap" class="leaflet-map-host"></div>
+              <div id="mapLoading" class="map-loading" hidden aria-hidden="true">
+                <span class="map-loading-spinner" aria-hidden="true"></span>
+                <span>Loading map &amp; records</span>
+              </div>
+            </div>
+            <div class="timeline-scrubber" id="timeline" hidden aria-label="Timeline filter">
+              <div class="timeline-head">
+                <span class="timeline-label">Timeline</span>
+                <span class="timeline-range" id="timelineRange">All time</span>
+                <button class="text-button" id="timelineReset" type="button">Reset</button>
+              </div>
+              <div class="timeline-body">
+                <div class="timeline-hist" id="timelineHist" aria-hidden="true"></div>
+                <div class="timeline-sliders">
+                  <span class="timeline-window" id="timelineWindow" aria-hidden="true"></span>
+                  <input type="range" id="timeStart" min="0" max="0" value="0" aria-label="Start month">
+                  <input type="range" id="timeEnd" min="0" max="0" value="0" aria-label="End month">
+                </div>
+              </div>
+            </div>
+            <div class="map-statbar" id="statBar" aria-label="Summary statistics"></div>
+          </section>
+
+          <aside class="records-panel" aria-label="Event records">
+            <div class="panel-head">
+              <div class="panel-tabs" role="tablist">
+                <button class="panel-tab is-active" id="tabRecords" type="button" data-view="records" role="tab" aria-selected="true">Records</button>
+                <button class="panel-tab" id="tabTrends" type="button" data-view="trends" role="tab" aria-selected="false">Trends</button>
+              </div>
+              <select id="sortSelect" class="sort-select" aria-label="Sort records">
+                <option value="newest">Newest</option>
+                <option value="oldest">Oldest</option>
+                <option value="impact">Impact</option>
+              </select>
+            </div>
+            <p class="panel-hint" id="recordsHint">Click to locate · double-click to open</p>
+            <div id="eventTable" class="event-list" role="list"></div>
+            <div id="trendsView" class="trends-view" hidden></div>
+          </aside>
+        </div>
+      </main>
+    </div>
+
+    <dialog id="eventDialog" class="event-dialog">
+      <button id="closeDialog" class="close-button" type="button" aria-label="Close">×</button>
+      <div id="eventDialogContent"></div>
+    </dialog>
+
+    <script src="/vendor/leaflet/leaflet.js"></script>
+    <script src="/vendor/leaflet-heat.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>

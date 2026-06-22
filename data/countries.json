@@ -1,0 +1,22 @@
+[
+  { "code": "US", "name": "United States", "region": "North America", "lat": 38.9, "lon": -77.0 },
+  { "code": "MX", "name": "Mexico", "region": "North America", "lat": 19.4, "lon": -99.1 },
+  { "code": "BR", "name": "Brazil", "region": "South America", "lat": -15.8, "lon": -47.9 },
+  { "code": "GB", "name": "United Kingdom", "region": "Europe", "lat": 51.5, "lon": -0.1 },
+  { "code": "FR", "name": "France", "region": "Europe", "lat": 48.9, "lon": 2.3 },
+  { "code": "DE", "name": "Germany", "region": "Europe", "lat": 52.5, "lon": 13.4 },
+  { "code": "UA", "name": "Ukraine", "region": "Europe", "lat": 50.5, "lon": 30.5 },
+  { "code": "TR", "name": "Türkiye", "region": "West Asia", "lat": 39.9, "lon": 32.9 },
+  { "code": "NG", "name": "Nigeria", "region": "Africa", "lat": 9.1, "lon": 7.5 },
+  { "code": "ZA", "name": "South Africa", "region": "Africa", "lat": -25.7, "lon": 28.2 },
+  { "code": "EG", "name": "Egypt", "region": "Africa", "lat": 30.0, "lon": 31.2 },
+  { "code": "KE", "name": "Kenya", "region": "Africa", "lat": -1.3, "lon": 36.8 },
+  { "code": "IN", "name": "India", "region": "South Asia", "lat": 28.6, "lon": 77.2 },
+  { "code": "CN", "name": "China", "region": "East Asia", "lat": 39.9, "lon": 116.4 },
+  { "code": "JP", "name": "Japan", "region": "East Asia", "lat": 35.7, "lon": 139.7 },
+  { "code": "KR", "name": "South Korea", "region": "East Asia", "lat": 37.6, "lon": 127.0 },
+  { "code": "ID", "name": "Indonesia", "region": "Southeast Asia", "lat": -6.2, "lon": 106.8 },
+  { "code": "AU", "name": "Australia", "region": "Oceania", "lat": -35.3, "lon": 149.1 },
+  { "code": "CA", "name": "Canada", "region": "North America", "lat": 45.4, "lon": -75.7 },
+  { "code": "AR", "name": "Argentina", "region": "South America", "lat": -34.6, "lon": -58.4 }
+]
