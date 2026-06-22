@@ -34,7 +34,7 @@
 ### 30 秒上手
 
 ```bash
-git clone https://github.com/global-harm-observatory/global-harm-observatory.git
+git clone https://github.com/lzs1968/global-harm-observatory.git
 cd global-harm-observatory
 npm install
 cp .env.example .env
@@ -137,7 +137,7 @@ It is deliberately **not** a sensational violence feed. Think: restrained archiv
 ### Quick start
 
 ```bash
-git clone https://github.com/global-harm-observatory/global-harm-observatory.git
+git clone https://github.com/lzs1968/global-harm-observatory.git
 cd global-harm-observatory
 npm install
 cp .env.example .env

@@ -26,4 +26,4 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Public API strips internal moderation fields
 - Submissions queue ships empty in the repository
 
-[0.1.0]: https://github.com/global-harm-observatory/global-harm-observatory/releases/tag/v0.1.0
+[0.1.0]: https://github.com/lzs1968/global-harm-observatory/releases/tag/v0.1.0
